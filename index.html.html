@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Valentine 💕</title>
+
+<style>
+:root {
+  --primary: #ff4d6d;
+  --secondary: #ffd6dd;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #ffdde1, #ee9ca7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* APP */
+.app {
+  width: 100%;
+  max-width: 420px;
+  height: 100vh;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* PAGES */
+.page {
+  position: absolute;
+  inset: 0;
+  padding: 20px;
+  transform: translateX(100%);
+  transition: transform 0.4s ease;
+}
+
+.page.active { transform: translateX(0); }
+.page.left { transform: translateX(-100%); }
+
+/* HEADER */
+.top {
+  text-align: center;
+  font-size: clamp(18px, 3vw, 22px);
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* CENTER */
+.center {
+  min-height: 70%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.emoji {
+  font-size: clamp(60px, 10vw, 80px);
+  margin-bottom: 10px;
+}
+
+/* BUTTONS */
+.btn {
+  width: 100%;
+  max-width: 320px;
+  margin-top: 16px;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: var(--primary);
+  color: #fff;
+  font-size: clamp(14px, 2.5vw, 16px);
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+}
+
+.btn.secondary {
+  background: var(--secondary);
+  color: var(--primary);
+}
+
+/* CHAT */
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.msg {
+  max-width: 80%;
+  padding: 12px 14px;
+  border-radius: 18px;
+  font-size: clamp(13px, 2.5vw, 15px);
+}
+
+.me {
+  background: var(--primary);
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 6px;
+}
+
+.them {
+  background: #f1f1f1;
+  align-self: flex-start;
+  border-bottom-left-radius: 6px;
+}
+
+/* RING */
+.ring {
+  font-size: clamp(70px, 12vw, 90px);
+  animation: pop 0.6s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+/* FLOATING HEARTS */
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* RESPONSIVE */
+@media (min-width: 600px) {
+  .app {
+    height: 90vh;
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  }
+}
+
+@media (min-width: 900px) {
+  .app {
+    max-width: 480px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="music" loop preload="auto">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3bfa1b1e45.mp3" type="audio/mpeg">
+</audio>
+
+<div class="app">
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="top">💖 Valentine</div>
+  <div class="center">
+    <div class="emoji">❤️</div>
+    <h2>Hey Cutie 🥰</h2>
+    <p>I made this just for you</p>
+    <button class="btn" onclick="start()">Start 💌</button>
+  </div>
+</div>
+
+<!-- PAGE 2: CHAT -->
+<div class="page" id="page2">
+  <div class="top">💬 Chat</div>
+  <div class="chat" id="chat"></div>
+  <button class="btn" onclick="goTo(3)">Continue 💕</button>
+</div>
+
+<!-- PAGE 3: QUESTION -->
+<div class="page" id="page3">
+  <div class="top">💌 One Question</div>
+  <div class="center">
+    <div class="emoji">💖</div>
+    <h2>Will you be my Valentine?</h2>
+    <button class="btn" onclick="yes()">YES 💍</button>
+    <button class="btn secondary" id="noBtn">Chance eh ledu 😏</button>
+  </div>
+</div>
+
+<!-- PAGE 4: YES -->
+<div class="page" id="page4">
+  <div class="top">💍 Forever</div>
+  <div class="center">
+    <div class="ring">💍</div>
+    <h2>You said YES 🥹❤️</h2>
+    <p>I Love You the most babygirl!!! 📸<br>Need you forever 💞</p>
+  </div>
+</div>
+
+</div>
+
+<script>
+let current = 1;
+
+/* NAVIGATION */
+function goTo(p) {
+  document.getElementById("page" + current).classList.remove("active");
+  document.getElementById("page" + current).classList.add("left");
+  document.getElementById("page" + p).classList.add("active");
+  current = p;
+}
+
+/* START */
+function start() {
+  const music = document.getElementById("music");
+  music.volume = 0.5;
+  music.play().catch(() => {});
+  goTo(2);
+  setTimeout(loadChat, 300);
+}
+
+/* CHAT TYPING */
+const chatLines = [
+  { type: "them", text: "Hey 🙂" },
+  { type: "me", text: "I’ve been meaning to say this for a while" },
+  { type: "me", text: "You make my normal days feel special" },
+  { type: "me", text: "Talking to you is honestly my favorite part 💗" },
+  { type: "them", text: "That’s really sweet 🥹" },
+  { type: "me", text: "So yeah… my heart chose you ❤️" }
+];
+
+function loadChat() {
+  const chat = document.getElementById("chat");
+  chat.innerHTML = "";
+  let i = 0;
+
+  const interval = setInterval(() => {
+    if (i >= chatLines.length) {
+      clearInterval(interval);
+      return;
+    }
+    const msg = document.createElement("div");
+    msg.className = `msg ${chatLines[i].type}`;
+    msg.textContent = chatLines[i].text;
+    chat.appendChild(msg);
+    chat.scrollTop = chat.scrollHeight;
+    i++;
+  }, 900);
+}
+
+/* YES */
+function yes() {
+  goTo(4);
+  hearts();
+}
+
+/* FLOATING HEARTS */
+function hearts() {
+  for (let i = 0; i < 12; i++) {
+    const h = document.createElement("div");
+    h.textContent = "💖";
+    h.style.position = "fixed";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.bottom = "-20px";
+    h.style.fontSize = "24px";
+    h.style.animation = "floatUp 4s ease";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 4000);
+  }
+}
+
+/* RUNAWAY NO BUTTON */
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseenter", runAway);
+noBtn.addEventListener("touchstart", runAway);
+
+function runAway() {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 200 - 100;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+}
+</script>
+
+</body>
+</html>
